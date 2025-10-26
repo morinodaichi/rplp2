@@ -1,0 +1,548 @@
+/*
+ * Versalles RP - Folha de Estilo Principal (Refatorada)
+ * Autor: Mori Daichi (Refatorado por Gemini com base no padrão Versalles)
+ * Abordagem: Mobile-First
+ * Identidade: Braço Vermelho/Preto do Universo Versalles
+ */
+
+/* ---------------------------------- */
+/* 0. FONTES E VARIÁVEIS (ROOT)
+/* ---------------------------------- */
+
+/* Importa as fontes padrão Versalles */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@700&family=Poppins:wght@200;400;600&display=swap');
+
+:root {
+    /* Cores (Paleta Vermelho/Preto) */
+    --deep-space-black: #121212;       /* Preto principal para fundos */
+    --dark-grey: #1A1A1A;             /* Cinza escuro para cards e fundos secundários */
+    --primary-red: #E60000;           /* Vermelho primário para destaque */
+    --red-glow: rgba(230, 0, 0, 0.3);  /* Brilho vermelho para sombras */
+    --bone-white: #EAEAEA;           /* Branco "osso" para texto principal */
+    --gray-whisper: #b3b3b3;         /* Cinza claro para texto secundário */
+    --border-color: #333333;         /* Cor padrão para bordas */
+    --transparent-dark: rgba(26, 26, 26, 0.2); /* Transparência sobre fundo escuro */
+    --transparent-darker: rgba(18, 18, 18, 0.8);/* Transparência mais opaca */
+
+    /* Tipografia (Padrão Versalles) */
+    --font-epic: 'Cinzel Decorative', serif; /* Para títulos principais e logos */
+    --font-title: 'Cinzel', serif;          /* Para subtítulos, botões, navegação */
+    --font-body: 'Poppins', sans-serif;      /* Para texto de corpo e leitura */
+
+    /* Layout (Mantido do RP original) */
+    --largura-sidebar: 240px;
+    --altura-nav-mobile: 60px;
+    --border-radius: 4px; /* Pode ser ajustado para ser mais arredondado se desejar */
+    --transition-speed: 0.2s ease-in-out;
+}
+
+/* ---------------------------------- */
+/* 1. RESET E PADRÕES GLOBAIS
+/* ---------------------------------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body); /* Fonte Versalles para corpo */
+    color: var(--bone-white);
+    background-color: var(--deep-space-black); /* Cor base - fallback */
+    /* ===== GRADIENTE CORRIGIDO AQUI ===== */
+    background-image: linear-gradient(145deg, rgba(115, 0, 0, 0.6) 0%, var(--deep-space-black) 70%); /* Vermelho escuro translúcido para Preto */
+    background-attachment: fixed; /* Opcional: Faz o gradiente ficar fixo no scroll */
+    min-height: 100vh;
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-x: hidden; /* Prevenir scroll horizontal */
+}
+
+/* Aplica as fontes Versalles aos títulos */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--bone-white);
+    letter-spacing: 0.5px;
+    margin-bottom: 1rem; /* Espaçamento padrão */
+}
+
+h1 { font-family: var(--font-epic); font-size: 2.8rem; text-shadow: 0 0 10px var(--red-glow); } /* Cinzel Decorative */
+h2 { font-family: var(--font-title); font-size: 1.75rem; color: var(--primary-red); } /* Cinzel */
+h3 { font-family: var(--font-title); font-size: 1.25rem; } /* Cinzel */
+/* Remover text-transform: uppercase global se não for desejado */
+
+p {
+    color: var(--gray-whisper); /* Cor de texto secundário */
+    margin-bottom: 1rem;
+}
+
+a {
+    color: var(--primary-red); /* Links usam o vermelho primário */
+    text-decoration: none;
+    transition: color var(--transition-speed);
+}
+
+a:hover {
+    color: var(--bone-white); /* Hover clareia para branco */
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ---------------------------------- */
+/* 2. LAYOUT BASE (MOBILE-FIRST)
+/* ---------------------------------- */
+
+.app-container {
+    width: 100%;
+    min-height: 100vh;
+    /* Adicionado para garantir que o footer fique no final */
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content {
+    width: 100%;
+    padding: 20px;
+    padding-bottom: calc(var(--altura-nav-mobile) + 30px); /* Espaço para nav mobile */
+    flex-grow: 1; /* Faz o conteúdo principal ocupar o espaço disponível */
+}
+
+/* Esconde nav desktop no mobile */
+.nav-desktop {
+    display: none;
+}
+
+/* ---------------------------------- */
+/* 3. COMPONENTES (MOBILE-FIRST)
+/* ---------------------------------- */
+
+/* ===== Página de Login (index.php) ===== */
+/* (Estilos específicos do login foram movidos para dentro do index.php com <style>, */
+/* mas é RECOMENDADO movê-los para cá para melhor organização) */
+
+/* Se mover os estilos do index.php para cá, coloque-os aqui */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem 1.5rem;
+    animation: fadeIn 1s ease-in-out; /* Assumindo fadeIn de animations.css */
+}
+.auth-card {
+    width: 100%;
+    max-width: 400px;
+    background: var(--transparent-darker); /* Usar a versão mais opaca para legibilidade */
+    border-radius: 16px; /* Mais arredondado como vestapur */
+    border: 1px solid rgba(230, 0, 0, 0.2); /* Borda vermelha sutil */
+    padding: 2.5rem;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+.logo-container {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+.logo-main {
+    font-family: var(--font-epic);
+    font-size: clamp(2.5rem, 10vw, 3rem); /* Tamanho como vestapur */
+    color: var(--primary-red); /* Cor vermelha */
+    letter-spacing: 2px;
+    line-height: 1;
+    text-shadow: 0 0 15px var(--red-glow);
+    margin: 0; /* Remover margem padrão de h1 */
+}
+.logo-sub {
+    font-family: var(--font-title);
+    font-size: clamp(0.8rem, 4vw, 1rem);
+    color: var(--primary-red);
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    margin-left: 8px; /* Ajuste conforme necessário */
+    opacity: 0.8;
+    margin:0;
+}
+.form-group {
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+.form-group input {
+    width: 100%;
+    background: transparent;
+    border: 1px solid rgba(234, 234, 234, 0.2); /* Borda cinza clara */
+    border-radius: 8px;
+    padding: 20px 15px 8px 15px; /* Padding para label flutuante */
+    color: var(--bone-white);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+.form-group label {
+    font-family: var(--font-body);
+    font-weight: 200;
+    font-size: 0.9rem;
+    color: var(--gray-whisper);
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    pointer-events: none;
+    transition: all 0.2s ease-out;
+}
+.form-group input:focus + label,
+.form-group input:not(:placeholder-shown) + label {
+    top: 5px;
+    font-size: 0.75rem;
+    color: var(--primary-red); /* Label fica vermelha ao flutuar */
+}
+.form-group input:focus,
+.form-group input:not(:placeholder-shown) {
+    border-color: var(--primary-red); /* Borda fica vermelha no foco */
+}
+.submit-button {
+    width: 100%;
+    padding: 1rem;
+    background: var(--primary-red);
+    color: var(--bone-white); /* Texto branco para contraste */
+    border: none;
+    border-radius: 8px;
+    font-family: var(--font-title);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: all 0.3s ease;
+}
+.submit-button:hover, .submit-button:focus {
+    background: #ff0000; /* Vermelho mais vivo */
+    box-shadow: 0 0 20px var(--red-glow);
+    transform: translateY(-2px);
+}
+.footer-link {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    font-weight: 200;
+    color: var(--gray-whisper);
+}
+.footer-link a {
+    color: var(--primary-red); /* Link vermelho */
+    font-weight: 400;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease;
+}
+.footer-link a:hover {
+    border-bottom-color: var(--primary-red);
+    text-decoration: none;
+}
+/* Estilos para mensagens e avisos */
+.login-notice {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: var(--gray-whisper);
+}
+.login-status-message {
+    margin-top: 1rem;
+    color: var(--primary-red);
+    text-align: center;
+}
+
+
+/* ===== Navegação Mobile (nav_mobile.php) ===== */
+.nav-mobile {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: var(--altura-nav-mobile);
+    background-color: var(--dark-grey); /* Fundo secundário */
+    border-top: 2px solid var(--primary-red); /* Borda vermelha */
+    z-index: 1000;
+}
+
+.nav-mobile-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--gray-whisper); /* Texto secundário */
+    height: 100%;
+    flex: 1;
+    font-size: 0.75rem;
+    font-family: var(--font-body); /* Fonte corpo para labels */
+    transition: color var(--transition-speed);
+}
+
+.nav-mobile-icon {
+    font-size: 1.5rem;
+    margin-bottom: 2px;
+}
+
+/* Link ativo ou hover */
+.nav-mobile-link.active,
+.nav-mobile-link:hover {
+    color: var(--bone-white); /* Texto principal */
+}
+/* Link primário (ex: Criar) */
+.nav-mobile-link.primary-action {
+    color: var(--primary-red); /* Cor de destaque */
+}
+
+
+/* ===== Dashboard (home.php) ===== */
+.page-header {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+}
+.page-header .page-title {
+    font-family: var(--font-epic); /* Título épico */
+    color: var(--bone-white);
+    font-size: 2.5rem; /* Ajustar se necessário */
+    text-shadow: none; /* Sem brilho no dashboard */
+    margin-bottom: 0.5rem; /* Ajuste espaço */
+}
+.page-header .page-subtitle {
+    font-family: var(--font-body); /* Fonte corpo */
+    color: var(--gray-whisper);
+    font-size: 1rem;
+    font-weight: 200;
+    margin-bottom: 0;
+    line-height: 1.4;
+}
+
+.dashboard-section {
+    margin-bottom: 2rem;
+}
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+.section-header h2 {
+     font-family: var(--font-title); /* Fonte título para seções */
+     font-size: 1.5rem;
+     color: var(--bone-white); /* Branco em vez de vermelho aqui */
+}
+
+/* Botão Primário (Genérico) */
+.btn-primary {
+    font-family: var(--font-title); /* Fonte Título */
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: var(--bone-white); /* Texto branco */
+    background-color: var(--primary-red);
+    border: none;
+    padding: 10px 15px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: background-color var(--transition-speed), transform 0.1s ease;
+    display: inline-flex; /* Para alinhar ícone se houver */
+    align-items: center;
+    gap: 0.5em; /* Espaço entre ícone e texto */
+}
+.btn-primary:hover {
+    background-color: #ff0000; /* Vermelho mais vivo */
+    transform: scale(1.03);
+}
+
+/* Grid de Cards (Mobile: 1 coluna) */
+.card-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.card-placeholder {
+    background-color: var(--dark-grey); /* Fundo secundário */
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    text-align: center;
+    color: var(--gray-whisper); /* Texto secundário */
+    font-family: var(--font-body); /* Fonte corpo */
+}
+
+/* Footer Copyright */
+.app-footer {
+    text-align: center;
+    padding: 15px 0;
+    margin-top: auto; /* Garante que fique no final */
+    font-size: 0.8em;
+    color: var(--gray-whisper);
+    border-top: 1px solid var(--border-color);
+    width: 100%; /* Ocupa toda a largura */
+}
+
+
+/* ---------------------------------- */
+/* 4. DESKTOP ENHANCEMENT (Media Query)
+/* (min-width: 1024px)
+/* ---------------------------------- */
+
+@media (min-width: 1024px) {
+
+    /* --- 4.1 Layout Desktop --- */
+
+    .nav-mobile {
+        display: none; /* Esconde nav mobile */
+    }
+
+    .nav-desktop {
+        display: flex; /* Mostra sidebar */
+        flex-direction: column;
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100vh;
+        width: var(--largura-sidebar);
+        background-color: var(--dark-grey); /* Fundo secundário */
+        border-right: 2px solid var(--primary-red); /* Borda vermelha */
+        z-index: 1000;
+        padding: 20px;
+    }
+
+    .app-container {
+        display: grid;
+        grid-template-columns: var(--largura-sidebar) 1fr; /* Grid Sidebar + Conteúdo */
+        grid-template-rows: 1fr auto; /* Conteúdo principal + Footer */
+        min-height: 100vh; /* Garante altura total */
+    }
+
+    .main-content {
+        grid-column: 2 / 3;
+        grid-row: 1 / 2; /* Ocupa a primeira linha */
+        padding: 40px; /* Mais padding no desktop */
+        padding-bottom: 40px; /* Reseta padding do mobile */
+    }
+
+    /* Posiciona o footer corretamente no grid */
+    .app-footer {
+       grid-column: 2 / 3; /* Ocupa a coluna do conteúdo */
+       grid-row: 2 / 3; /* Ocupa a segunda linha */
+       border-top: 1px solid var(--border-color); /* Garante a borda visível */
+    }
+
+
+    /* --- 4.2 Estilo Sidebar (nav_desktop.php) --- */
+
+    .nav-desktop-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .nav-desktop-logo {
+        font-family: var(--font-epic); /* Fonte Épica para logo */
+        font-size: 1.8rem; /* Ajustar tamanho */
+        color: var(--primary-red);
+        letter-spacing: 1px;
+        text-shadow: 0 0 5px var(--red-glow);
+        transition: color var(--transition-speed);
+    }
+    .nav-desktop-logo:hover {
+        color: var(--bone-white);
+    }
+
+    .nav-desktop-menu {
+        list-style: none;
+        flex-grow: 1; /* Empurra footer para baixo */
+    }
+
+    .nav-menu-item {
+        margin-bottom: 0.5rem;
+    }
+
+    .nav-menu-link {
+        display: block;
+        padding: 10px 15px;
+        font-family: var(--font-title); /* Fonte Título para links */
+        font-size: 1.1rem; /* Tamanho ajustado */
+        text-transform: uppercase; /* Manter uppercase aqui */
+        color: var(--bone-white);
+        border-radius: var(--border-radius);
+        transition: background-color var(--transition-speed), color var(--transition-speed), transform 0.1s ease-in-out; /* Adiciona transform */
+    }
+    .nav-menu-link:hover,
+    .nav-menu-link.active {
+        background-color: var(--primary-red);
+        color: var(--bone-white); /* Texto branco no fundo vermelho */
+    }
+     /* Efeito Angular - Aplicado ao SPAN interno */
+    .nav-menu-link:hover .nav-menu-label {
+        transform: skew(-10deg);
+        display: inline-block; /* Necessário para skew */
+    }
+    .nav-menu-link .nav-menu-label {
+        display: inline-block; /* Necessário para skew */
+        transition: transform 0.2s ease-out;
+    }
+
+
+    .nav-desktop-footer {
+        border-top: 1px solid var(--border-color);
+        padding-top: 1rem;
+    }
+
+    .user-profile-info {
+        padding: 10px;
+        margin-bottom: 0.5rem;
+    }
+    .username-label {
+        display: block;
+        font-family: var(--font-title); /* Fonte Título */
+        font-size: 1.1rem;
+        color: var(--bone-white);
+        white-space: nowrap; /* Evitar quebra de nome */
+        overflow: hidden;
+        text-overflow: ellipsis; /* Adiciona "..." se nome for longo */
+    }
+    .user-role-label {
+        display: block;
+        font-family: var(--font-body); /* Fonte Corpo */
+        font-size: 0.9rem;
+        color: var(--gray-whisper);
+    }
+
+    .logout-link {
+        font-size: 1rem;
+        color: var(--gray-whisper); /* Cinza para Sair */
+        text-transform: uppercase;
+        font-family: var(--font-title);
+    }
+    .logout-link:hover {
+        color: var(--primary-red); /* Vermelho no hover */
+        background-color: transparent; /* Remove fundo vermelho do hover geral */
+    }
+
+    /* --- 4.3 Componentes (Desktop) --- */
+
+    /* Grid do Dashboard (Desktop) */
+    .card-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Ajusta colunas */
+    }
+
+     /* Ajuste no título da página do Dashboard */
+    .page-header .page-title {
+       font-size: 3rem; /* Maior no desktop */
+    }
+     .page-header .page-subtitle {
+       font-size: 1.1rem;
+    }
+
+}
